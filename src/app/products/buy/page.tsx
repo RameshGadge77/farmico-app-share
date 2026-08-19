@@ -1,5 +1,4 @@
 import type { Metadata } from "next"
-import Image from "next/image"
 import { OpenInAppButton } from "@/components/open-in-app-button"
 import {
   buildUniversalBuyUrl,
@@ -94,27 +93,19 @@ export default async function ProductBuyPage({ searchParams }: PageProps) {
         {/* Header with logo */}
         <div className="bg-gradient-to-br from-emerald-700 to-emerald-900 px-6 pb-7 pt-5">
           <div className="flex items-center justify-between">
-            <Image
-              src="/farmico-logo.png"
-              alt="Farmico World"
-              width={130}
-              height={40}
-              className="brightness-0 invert"
-              priority
-            />
             <span className="rounded-full bg-white/15 px-3 py-1 text-xs font-semibold text-emerald-200">
-              Shared
+              Shared Listing
             </span>
           </div>
 
-          <div className="mt-6">
+          <div className="mt-4">
             {commodity ? (
               <p className="text-xs font-semibold uppercase tracking-widest text-emerald-300">
                 {commodity}
                 {category && category !== commodity ? ` · ${category}` : ""}
               </p>
             ) : null}
-            <h1 className="mt-1.5 text-2xl font-bold tracking-tight text-white">
+            <h1 className="mt-1.5 text-3xl font-bold tracking-tight text-white sm:text-4xl">
               {productName}
             </h1>
             {brand ? (
