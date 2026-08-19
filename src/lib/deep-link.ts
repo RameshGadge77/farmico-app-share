@@ -45,5 +45,14 @@ export function parseBuySearchParams(
     city: firstParam(searchParams.city),
     price: firstParam(searchParams.price),
     scrollToWarehouse: firstParam(searchParams.scrollToWarehouse),
+    commodity: firstParam(searchParams.commodity),
+    category: firstParam(searchParams.category),
+    quality: firstParam(searchParams.quality),
+    grade: firstParam(searchParams.grade),
+    available: firstParam(searchParams.available),
+    packagingUnit: firstParam(searchParams.packagingUnit),
+    packagingQty: firstParam(searchParams.packagingQty),
+    origin: firstParam(searchParams.origin),
+    brand: firstParam(searchParams.brand),
   }
 }
