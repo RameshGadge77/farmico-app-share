@@ -4,7 +4,7 @@ import Link from "next/link"
 export function SiteHeader() {
   return (
     <header className="border-b border-emerald-100 bg-white/90 backdrop-blur">
-      <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-5">
+      <div className="mx-auto flex h-20 max-w-5xl items-center justify-between px-5">
         <Link href="/" className="flex items-center gap-2">
           <Image
             src="/farmico-logo.png"
