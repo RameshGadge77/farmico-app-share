@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import Image from "next/image"
 import { OpenInAppButton } from "@/components/open-in-app-button"
 import {
   buildUniversalBuyUrl,
@@ -26,7 +27,7 @@ export async function generateMetadata({
   }
 }
 
-function InfoItem({
+function InfoRow({
   label,
   value,
   accent = false,
@@ -36,14 +37,22 @@ function InfoItem({
   accent?: boolean
 }) {
   return (
-    <div className="flex items-center justify-between gap-3 py-2.5">
+    <div className="flex items-center justify-between gap-3 border-b border-slate-100 py-3 last:border-0">
       <span className="text-sm text-slate-500">{label}</span>
       <span
-        className={`text-sm font-semibold ${accent ? "text-emerald-700" : "text-slate-900"}`}
+        className={`text-right text-sm font-semibold ${accent ? "text-emerald-700" : "text-slate-900"}`}
       >
         {value}
       </span>
     </div>
+  )
+}
+
+function Badge({ children }: { children: React.ReactNode }) {
+  return (
+    <span className="inline-flex rounded-md bg-emerald-100 px-2.5 py-1 text-xs font-bold uppercase tracking-wide text-emerald-800">
+      {children}
+    </span>
   )
 }
 
@@ -70,23 +79,29 @@ export default async function ProductBuyPage({ searchParams }: PageProps) {
       : null
 
   const availableLabel = available
-    ? `${available}${packagingUnit ? ` ${packagingUnit}${Number(available) !== 1 ? "s" : ""}` : " units"}`
+    ? `${available} ${packagingUnit || "units"}`
     : null
 
+  const badges: string[] = []
+  if (grade && grade !== "NOT_GRADED") {
+    badges.push(grade.startsWith("GRADE") ? grade : `Grade ${grade}`)
+  }
+  if (quality) badges.push(quality)
+
   return (
-    <div className="mx-auto max-w-md px-5 py-12 sm:py-16">
+    <div className="mx-auto max-w-md px-5 py-10 sm:py-16">
       <div className="overflow-hidden rounded-3xl border border-emerald-100 bg-white shadow-lg">
-        {/* Header */}
-        <div className="bg-gradient-to-br from-emerald-700 to-emerald-900 px-6 pb-6 pt-5">
+        {/* Header with logo */}
+        <div className="bg-gradient-to-br from-emerald-700 to-emerald-900 px-6 pb-7 pt-5">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2.5">
-              <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-white/20 text-xs font-bold text-white">
-                F
-              </span>
-              <span className="text-sm font-semibold text-white/90">
-                {siteConfig.appName}
-              </span>
-            </div>
+            <Image
+              src="/farmico-logo.png"
+              alt="Farmico World"
+              width={130}
+              height={40}
+              className="brightness-0 invert"
+              priority
+            />
             <span className="rounded-full bg-white/15 px-3 py-1 text-xs font-semibold text-emerald-200">
               Shared
             </span>
@@ -103,43 +118,43 @@ export default async function ProductBuyPage({ searchParams }: PageProps) {
               {productName}
             </h1>
             {brand ? (
-              <p className="mt-1 text-sm text-emerald-200">{brand}</p>
-            ) : null}
-            {origin ? (
-              <p className="mt-0.5 text-xs text-emerald-300/80">
-                Origin: {origin}
+              <p className="mt-1 text-sm font-medium text-emerald-200">
+                {brand}
               </p>
             ) : null}
           </div>
 
-          {grade ? (
-            <div className="mt-4 inline-flex rounded-lg bg-white/15 px-3 py-1.5">
-              <span className="text-xs font-bold uppercase tracking-wide text-white">
-                {grade.startsWith("GRADE") ? grade : `Grade ${grade}`}
-              </span>
+          {badges.length > 0 ? (
+            <div className="mt-4 flex flex-wrap gap-2">
+              {badges.map((b) => (
+                <span
+                  key={b}
+                  className="rounded-lg bg-white/15 px-3 py-1.5 text-xs font-bold uppercase tracking-wide text-white"
+                >
+                  {b}
+                </span>
+              ))}
             </div>
           ) : null}
         </div>
 
         {/* Product details */}
         <div className="px-6 py-5">
-          <div className="divide-y divide-slate-100">
-            {city ? <InfoItem label="Location" value={city} /> : null}
-            {quality ? <InfoItem label="Quality" value={quality} /> : null}
-            {unitLabel ? (
-              <InfoItem label="Unit weight" value={unitLabel} />
-            ) : null}
-            {availableLabel ? (
-              <InfoItem label="Available" value={availableLabel} accent />
-            ) : null}
-          </div>
+          {origin ? <InfoRow label="Origin" value={origin} /> : null}
+          {city ? <InfoRow label="Location" value={city} /> : null}
+          {unitLabel ? <InfoRow label="Packing" value={unitLabel} /> : null}
+          {availableLabel ? (
+            <InfoRow label="Available" value={availableLabel} accent />
+          ) : null}
 
           {price ? (
             <div className="mt-4 flex items-end justify-between rounded-2xl bg-emerald-50 px-5 py-4">
-              <span className="text-sm font-medium text-emerald-800">
-                Indicative price
-              </span>
-              <span className="text-2xl font-bold tracking-tight text-emerald-800">
+              <div>
+                <p className="text-xs font-medium uppercase tracking-wide text-emerald-600">
+                  Indicative price
+                </p>
+              </div>
+              <span className="text-3xl font-bold tracking-tight text-emerald-800">
                 ₹{Number(price).toLocaleString("en-IN")}
               </span>
             </div>
