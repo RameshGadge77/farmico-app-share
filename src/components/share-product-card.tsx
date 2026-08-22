@@ -76,52 +76,52 @@ export function ShareProductCard({ product }: { product: ShareProductView }) {
             </span>
           </div>
 
-          <div className="mt-4">
-            {product.commodity ? (
-              <p className="text-xs font-semibold uppercase tracking-widest text-emerald-300">
-                {product.commodity}
-                {product.category && product.category !== product.commodity
-                  ? ` · ${product.category}`
-                  : ""}
-              </p>
+          <div className="mt-4 flex items-start gap-4">
+            {product.image ? (
+              <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-2xl border border-white/20 bg-white/10">
+                <Image
+                  src={product.image}
+                  alt={product.productName}
+                  fill
+                  className="object-cover"
+                  unoptimized
+                />
+              </div>
             ) : null}
-            <h1 className="mt-1.5 text-3xl font-bold tracking-tight text-white sm:text-4xl">
-              {product.productName}
-            </h1>
-            {product.brand ? (
-              <p className="mt-1 text-sm font-medium text-emerald-200">
-                {product.brand}
-              </p>
-            ) : null}
-          </div>
 
-          {badges.length > 0 ? (
-            <div className="mt-4 flex flex-wrap gap-2">
-              {badges.map((badge) => (
-                <span
-                  key={badge}
-                  className="rounded-lg bg-white/15 px-3 py-1.5 text-xs font-bold uppercase tracking-wide text-white"
-                >
-                  {badge}
-                </span>
-              ))}
+            <div className="min-w-0 flex-1">
+              {product.commodity ? (
+                <p className="text-xs font-semibold uppercase tracking-widest text-emerald-300">
+                  {product.commodity}
+                  {product.category && product.category !== product.commodity
+                    ? ` · ${product.category}`
+                    : ""}
+                </p>
+              ) : null}
+              <h1 className="mt-1.5 text-2xl font-bold tracking-tight text-white sm:text-3xl">
+                {product.productName}
+              </h1>
+              {product.brand ? (
+                <p className="mt-1 text-sm font-medium text-emerald-200">
+                  {product.brand}
+                </p>
+              ) : null}
+
+              {badges.length > 0 ? (
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {badges.map((badge) => (
+                    <span
+                      key={badge}
+                      className="rounded-lg bg-white/15 px-3 py-1.5 text-xs font-bold uppercase tracking-wide text-white"
+                    >
+                      {badge}
+                    </span>
+                  ))}
+                </div>
+              ) : null}
             </div>
-          ) : null}
+          </div>
         </div>
-
-        {product.image ? (
-          <div className="border-b border-emerald-100 bg-emerald-50/40 px-6 py-4">
-            <div className="relative mx-auto h-44 w-full max-w-xs overflow-hidden rounded-2xl bg-white">
-              <Image
-                src={product.image}
-                alt={product.productName}
-                fill
-                className="object-cover"
-                unoptimized
-              />
-            </div>
-          </div>
-        ) : null}
 
         <div className="px-6 py-5">
           {product.origin ? <InfoRow label="Origin" value={product.origin} /> : null}
