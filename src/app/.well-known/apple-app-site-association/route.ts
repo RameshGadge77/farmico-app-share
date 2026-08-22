@@ -12,7 +12,7 @@ export function GET() {
         ? [
             {
               appID,
-              paths: ["/products/*", "/products/buy", "/products/buy/*"],
+              paths: ["/products/*", "/products/buy", "/products/buy/*", "/p/*"],
             },
           ]
         : [],
